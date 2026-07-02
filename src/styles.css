@@ -68,74 +68,92 @@
 
   --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-ocean: 0 20px 60px -20px oklch(0.35 0.12 235 / 0.35);
-  --shadow-glow: 0 0 40px oklch(0.75 0.15 200 / 0.35);
+  --shadow-ocean: 0 20px 60px -20px oklch(0 0 0 / 0.6);
+  --shadow-glow: 0 0 40px oklch(0.85 0.18 90 / 0.35);
 
-  --gradient-ocean: linear-gradient(135deg, oklch(0.28 0.09 245) 0%, oklch(0.45 0.13 220) 55%, oklch(0.72 0.14 195) 100%);
-  --gradient-sunrise: linear-gradient(135deg, oklch(0.78 0.15 65) 0%, oklch(0.88 0.11 85) 100%);
-  --gradient-pearl: linear-gradient(135deg, oklch(0.97 0.02 250) 0%, oklch(0.92 0.03 200) 50%, oklch(0.95 0.04 320) 100%);
+  /* Venezuelan flag palette: amarillo, azul, rojo + blanco y verde de apoyo */
+  --color-vzla-yellow: var(--vzla-yellow);
+  --color-vzla-blue: var(--vzla-blue);
+  --color-vzla-red: var(--vzla-red);
+  --color-vzla-white: var(--vzla-white);
+  --color-vzla-green: var(--vzla-green);
+
+  --gradient-ocean: linear-gradient(135deg, oklch(0.35 0.2 260) 0%, oklch(0.55 0.22 255) 100%);
+  --gradient-sunrise: linear-gradient(135deg, oklch(0.85 0.18 90) 0%, oklch(0.72 0.2 55) 100%);
+  --gradient-pearl: linear-gradient(135deg, oklch(0.98 0.01 250) 0%, oklch(0.9 0.03 90) 100%);
+  --gradient-tricolor: linear-gradient(90deg, oklch(0.85 0.18 90) 0%, oklch(0.5 0.22 260) 50%, oklch(0.58 0.24 27) 100%);
 }
+
 
 :root {
   --radius: 0.75rem;
 
-  /* Base — light with cool ocean tint */
-  --background: oklch(0.99 0.005 220);
-  --foreground: oklch(0.22 0.05 245);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.05 245);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.05 245);
+  /* Base — negro total, texto blanco (bandera tricolor) */
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.14 0.01 250);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.12 0.01 250);
+  --popover-foreground: oklch(0.98 0.005 90);
 
-  /* Primary = deep ocean navy */
-  --primary: oklch(0.32 0.11 245);
-  --primary-foreground: oklch(0.98 0.01 220);
+  /* Primary = AZUL Venezuela */
+  --primary: oklch(0.5 0.22 260);
+  --primary-foreground: oklch(0.99 0.005 90);
 
-  /* Secondary = turquoise */
-  --secondary: oklch(0.72 0.14 195);
-  --secondary-foreground: oklch(0.18 0.06 245);
+  /* Secondary = AMARILLO Venezuela */
+  --secondary: oklch(0.85 0.18 90);
+  --secondary-foreground: oklch(0.15 0.02 260);
 
-  --muted: oklch(0.96 0.015 220);
-  --muted-foreground: oklch(0.5 0.04 240);
+  --muted: oklch(0.18 0.01 260);
+  --muted-foreground: oklch(0.78 0.03 90);
 
-  --accent: oklch(0.88 0.09 195);
-  --accent-foreground: oklch(0.22 0.08 245);
+  /* Accent = ROJO Venezuela */
+  --accent: oklch(0.58 0.24 27);
+  --accent-foreground: oklch(0.99 0.005 90);
 
-  --destructive: oklch(0.58 0.22 25);
-  --destructive-foreground: oklch(0.98 0.01 220);
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(0.99 0.005 90);
 
-  --border: oklch(0.9 0.02 220);
-  --input: oklch(0.93 0.02 220);
-  --ring: oklch(0.55 0.13 220);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.85 0.18 90);
 
-  /* Pulseras oceánicas */
-  --arena: oklch(0.86 0.05 85);          /* beige arena */
-  --playa: oklch(0.85 0.11 80);          /* dorado claro */
-  --mar: oklch(0.55 0.15 230);           /* azul mar */
-  --estrella: oklch(0.28 0.12 265);      /* azul noche */
-  --sol: oklch(0.75 0.17 60);            /* naranja-dorado */
-  --perla: oklch(0.94 0.03 300);         /* blanco iridiscente */
+  /* Colores oficiales de la bandera */
+  --vzla-yellow: oklch(0.87 0.19 90);
+  --vzla-blue: oklch(0.5 0.22 260);
+  --vzla-red: oklch(0.58 0.24 27);
+  --vzla-white: oklch(0.99 0.005 90);
+  --vzla-green: oklch(0.68 0.19 148);
 
-  --ocean-deep: oklch(0.22 0.09 250);
-  --ocean: oklch(0.42 0.13 230);
+  /* Pulseras — mantienen su identidad visual sobre fondo negro */
+  --arena: oklch(0.86 0.05 85);
+  --playa: oklch(0.85 0.11 80);
+  --mar: oklch(0.55 0.15 230);
+  --estrella: oklch(0.32 0.14 265);
+  --sol: oklch(0.75 0.17 60);
+  --perla: oklch(0.94 0.03 300);
+
+  --ocean-deep: oklch(0.12 0.02 260);
+  --ocean: oklch(0.35 0.15 260);
   --turquoise: oklch(0.72 0.14 195);
-  --sand: oklch(0.92 0.04 85);
+  --sand: oklch(0.85 0.18 90);
 
-  --chart-1: oklch(0.55 0.15 230);
-  --chart-2: oklch(0.72 0.14 195);
-  --chart-3: oklch(0.75 0.17 60);
-  --chart-4: oklch(0.65 0.19 300);
-  --chart-5: oklch(0.86 0.05 85);
+  --chart-1: oklch(0.85 0.18 90);   /* amarillo */
+  --chart-2: oklch(0.5 0.22 260);   /* azul */
+  --chart-3: oklch(0.58 0.24 27);   /* rojo */
+  --chart-4: oklch(0.68 0.19 148);  /* verde */
+  --chart-5: oklch(0.98 0.005 90);  /* blanco */
 
-  --sidebar: oklch(0.22 0.09 250);
-  --sidebar-foreground: oklch(0.96 0.01 220);
-  --sidebar-primary: oklch(0.72 0.14 195);
-  --sidebar-primary-foreground: oklch(0.18 0.08 245);
-  --sidebar-accent: oklch(0.3 0.1 245);
-  --sidebar-accent-foreground: oklch(0.96 0.01 220);
-  --sidebar-border: oklch(0.3 0.08 245);
-  --sidebar-ring: oklch(0.72 0.14 195);
+  --sidebar: oklch(0.05 0.01 260);
+  --sidebar-foreground: oklch(0.98 0.005 90);
+  --sidebar-primary: oklch(0.85 0.18 90);
+  --sidebar-primary-foreground: oklch(0.15 0.02 260);
+  --sidebar-accent: oklch(0.18 0.02 260);
+  --sidebar-accent-foreground: oklch(0.98 0.005 90);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.85 0.18 90);
 }
+
 
 .dark {
   --background: oklch(0.14 0.05 250);
@@ -180,14 +198,24 @@
   background-image: var(--gradient-pearl);
 }
 @utility text-gradient-ocean {
-  background-image: var(--gradient-ocean);
+  background-image: var(--gradient-tricolor);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+@utility text-gradient-tricolor {
+  background-image: var(--gradient-tricolor);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility gradient-tricolor {
+  background-image: var(--gradient-tricolor);
+}
 @utility shadow-ocean {
   box-shadow: var(--shadow-ocean);
 }
+
 
 @keyframes pearl-breathe {
   0%, 100% { opacity: 0.45; transform: scale(1); }
