@@ -188,3 +188,8 @@
 @utility shadow-ocean {
   box-shadow: var(--shadow-ocean);
 }
+
+@keyframes pearl-breathe {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}

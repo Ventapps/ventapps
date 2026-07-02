@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroOcean from "@/assets/hero-ocean.jpg";
 import { Footer } from "@/components/Footer";
+import { PearlLogo } from "@/components/PearlLogo";
 import { Button } from "@/components/ui/button";
 import {
   Waves,
@@ -29,8 +30,8 @@ function Landing() {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 backdrop-blur-lg bg-background/70 border-b">
         <div className="container mx-auto flex h-16 items-center justify-between px-6">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-full gradient-ocean" />
+          <Link to="/" className="group flex items-center gap-3">
+            <PearlLogo size={36} />
             <span className="text-lg font-bold tracking-tight">Ventapps</span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
