@@ -6,7 +6,7 @@ export function Footer() {
       <div className="container mx-auto grid gap-8 px-6 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2">
-            <div className="h-9 w-9 rounded-full gradient-ocean shadow-glow" />
+            <div className="h-9 w-9 rounded-full gradient-ocean" />
             <span className="text-xl font-bold tracking-tight">Ventapps</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-primary-foreground/70">
@@ -19,9 +19,9 @@ export function Footer() {
             Plataforma
           </h4>
           <ul className="space-y-2 text-sm text-primary-foreground/70">
-            <li><Link to="/tienda" className="hover:text-secondary">Tienda</Link></li>
-            <li><Link to="/registro-vendedor" className="hover:text-secondary">Ser vendedor</Link></li>
-            <li><Link to="/auth" className="hover:text-secondary">Iniciar sesión</Link></li>
+            <li><Link to="/" className="hover:text-secondary">Tienda</Link></li>
+            <li><Link to="/" className="hover:text-secondary">Ser vendedor</Link></li>
+            <li><Link to="/" className="hover:text-secondary">Iniciar sesión</Link></li>
           </ul>
         </div>
         <div>
