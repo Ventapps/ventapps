@@ -44,6 +44,35 @@ export type Database = {
         }
         Relationships: []
       }
+      commission_levels: {
+        Row: {
+          created_at: string
+          level: number
+          min_bracelet_id: number
+          percentage: number
+        }
+        Insert: {
+          created_at?: string
+          level: number
+          min_bracelet_id: number
+          percentage: number
+        }
+        Update: {
+          created_at?: string
+          level?: number
+          min_bracelet_id?: number
+          percentage?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commission_levels_min_bracelet_id_fkey"
+            columns: ["min_bracelet_id"]
+            isOneToOne: false
+            referencedRelation: "bracelets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       commissions: {
         Row: {
           amount_usd: number
