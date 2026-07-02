@@ -56,38 +56,39 @@ function Landing() {
         <div
           className="absolute inset-0 -z-10"
           style={{
-            backgroundImage: `linear-gradient(180deg, oklch(0.99 0.005 220 / 0.4), oklch(0.99 0.005 220 / 0.95)), url(${heroOcean})`,
+            backgroundImage: `linear-gradient(180deg, oklch(0 0 0 / 0.75), oklch(0 0 0 / 0.95)), url(${heroOcean})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         />
         <div className="container mx-auto px-6 py-24 md:py-32 max-w-5xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-secondary/40 bg-secondary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+          <span className="inline-flex items-center gap-2 rounded-full border border-vzla-yellow/50 bg-vzla-yellow/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-vzla-yellow">
             <Waves className="h-3.5 w-3.5" /> MLM legal · Producto real · No Ponzi
           </span>
-          <h1 className="mt-6 text-5xl md:text-7xl font-extrabold tracking-tight text-foreground">
+          <h1 className="mt-6 text-5xl md:text-7xl font-extrabold tracking-tight text-vzla-white">
             Vende, refiere y{" "}
-            <span className="text-gradient-ocean">sube al océano</span>
+            <span className="text-gradient-tricolor">sube al océano</span>
           </h1>
-          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-6 text-lg md:text-xl text-vzla-white/80 max-w-2xl mx-auto">
             La plataforma de marketing multinivel que gestiona por ti las
             comisiones, los rangos y los pagos. Gana{" "}
-            <strong>Pulseras Oceánicas</strong> que reconocen tu crecimiento real.
+            <strong className="text-vzla-yellow">Pulseras Oceánicas</strong> que reconocen tu crecimiento real.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link to="/auth">
-              <Button size="lg" className="gradient-ocean text-primary-foreground shadow-ocean text-base">
+              <Button size="lg" className="gradient-tricolor text-vzla-white shadow-ocean text-base font-bold">
                 Conviértete en vendedor
               </Button>
             </Link>
             <a href="#pulseras">
-              <Button size="lg" variant="outline" className="text-base">
+              <Button size="lg" variant="outline" className="text-base border-vzla-yellow text-vzla-yellow hover:bg-vzla-yellow/10">
                 Ver pulseras
               </Button>
             </a>
           </div>
         </div>
       </section>
+
 
       <section id="pulseras" className="container mx-auto px-6 py-24">
         <div className="text-center max-w-2xl mx-auto mb-14">
