@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
+import { PearlLogo } from "@/components/PearlLogo";
 
 export function Footer() {
   return (
     <footer className="mt-24 border-t bg-primary text-primary-foreground">
       <div className="container mx-auto grid gap-8 px-6 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2">
-            <div className="h-9 w-9 rounded-full gradient-ocean" />
+          <div className="group flex items-center gap-3">
+            <PearlLogo size={40} />
             <span className="text-xl font-bold tracking-tight">Ventapps</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-primary-foreground/70">
