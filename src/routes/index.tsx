@@ -40,10 +40,10 @@ function Landing() {
             <a href="#roles" className="hover:text-foreground">Roles</a>
           </nav>
           <div className="flex items-center gap-3">
-            <Link to="/">
+            <Link to="/auth">
               <Button variant="ghost" size="sm">Iniciar sesión</Button>
             </Link>
-            <Link to="/">
+            <Link to="/auth">
               <Button size="sm" className="gradient-ocean text-primary-foreground shadow-ocean">
                 Empezar
               </Button>
@@ -75,12 +75,16 @@ function Landing() {
             <strong>Pulseras Oceánicas</strong> que reconocen tu crecimiento real.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="gradient-ocean text-primary-foreground shadow-ocean text-base">
-              Conviértete en vendedor
-            </Button>
-            <Button size="lg" variant="outline" className="text-base">
-              Ver tienda
-            </Button>
+            <Link to="/auth">
+              <Button size="lg" className="gradient-ocean text-primary-foreground shadow-ocean text-base">
+                Conviértete en vendedor
+              </Button>
+            </Link>
+            <a href="#pulseras">
+              <Button size="lg" variant="outline" className="text-base">
+                Ver pulseras
+              </Button>
+            </a>
           </div>
         </div>
       </section>
