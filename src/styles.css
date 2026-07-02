@@ -198,14 +198,24 @@
   background-image: var(--gradient-pearl);
 }
 @utility text-gradient-ocean {
-  background-image: var(--gradient-ocean);
+  background-image: var(--gradient-tricolor);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+@utility text-gradient-tricolor {
+  background-image: var(--gradient-tricolor);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility gradient-tricolor {
+  background-image: var(--gradient-tricolor);
+}
 @utility shadow-ocean {
   box-shadow: var(--shadow-ocean);
 }
+
 
 @keyframes pearl-breathe {
   0%, 100% { opacity: 0.45; transform: scale(1); }
