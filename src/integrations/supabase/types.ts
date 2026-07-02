@@ -14,16 +14,318 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bracelets: {
+        Row: {
+          color_hex: string | null
+          commission_pct: number
+          created_at: string
+          description: string | null
+          id: number
+          name: string
+          price_usd: number
+        }
+        Insert: {
+          color_hex?: string | null
+          commission_pct: number
+          created_at?: string
+          description?: string | null
+          id: number
+          name: string
+          price_usd: number
+        }
+        Update: {
+          color_hex?: string | null
+          commission_pct?: number
+          created_at?: string
+          description?: string | null
+          id?: number
+          name?: string
+          price_usd?: number
+        }
+        Relationships: []
+      }
+      commissions: {
+        Row: {
+          amount_usd: number
+          beneficiary_id: string
+          created_at: string
+          id: string
+          level: number
+          paid_at: string | null
+          percentage: number
+          purchase_id: string
+          status: Database["public"]["Enums"]["commission_status"]
+        }
+        Insert: {
+          amount_usd: number
+          beneficiary_id: string
+          created_at?: string
+          id?: string
+          level: number
+          paid_at?: string | null
+          percentage: number
+          purchase_id: string
+          status?: Database["public"]["Enums"]["commission_status"]
+        }
+        Update: {
+          amount_usd?: number
+          beneficiary_id?: string
+          created_at?: string
+          id?: string
+          level?: number
+          paid_at?: string | null
+          percentage?: number
+          purchase_id?: string
+          status?: Database["public"]["Enums"]["commission_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commissions_beneficiary_id_fkey"
+            columns: ["beneficiary_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commissions_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      kyc_submissions: {
+        Row: {
+          created_at: string
+          document_number: string
+          document_type: string
+          document_url: string | null
+          id: string
+          notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          selfie_url: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          document_number: string
+          document_type: string
+          document_url?: string | null
+          id?: string
+          notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selfie_url?: string | null
+          status?: Database["public"]["Enums"]["kyc_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          document_number?: string
+          document_type?: string
+          document_url?: string | null
+          id?: string
+          notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selfie_url?: string | null
+          status?: Database["public"]["Enums"]["kyc_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          country: string | null
+          created_at: string
+          current_bracelet_id: number | null
+          full_name: string | null
+          id: string
+          is_active: boolean
+          phone: string | null
+          referral_code: string
+          sponsor_id: string | null
+          updated_at: string
+          username: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          country?: string | null
+          created_at?: string
+          current_bracelet_id?: number | null
+          full_name?: string | null
+          id: string
+          is_active?: boolean
+          phone?: string | null
+          referral_code?: string
+          sponsor_id?: string | null
+          updated_at?: string
+          username?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          country?: string | null
+          created_at?: string
+          current_bracelet_id?: number | null
+          full_name?: string | null
+          id?: string
+          is_active?: boolean
+          phone?: string | null
+          referral_code?: string
+          sponsor_id?: string | null
+          updated_at?: string
+          username?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_current_bracelet_id_fkey"
+            columns: ["current_bracelet_id"]
+            isOneToOne: false
+            referencedRelation: "bracelets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_sponsor_id_fkey"
+            columns: ["sponsor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchases: {
+        Row: {
+          amount_usd: number
+          bracelet_id: number
+          buyer_id: string
+          created_at: string
+          id: string
+          paid_at: string | null
+          payment_method: Database["public"]["Enums"]["payment_method"]
+          payment_reference: string | null
+          status: Database["public"]["Enums"]["purchase_status"]
+          updated_at: string
+        }
+        Insert: {
+          amount_usd: number
+          bracelet_id: number
+          buyer_id: string
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          payment_method: Database["public"]["Enums"]["payment_method"]
+          payment_reference?: string | null
+          status?: Database["public"]["Enums"]["purchase_status"]
+          updated_at?: string
+        }
+        Update: {
+          amount_usd?: number
+          bracelet_id?: number
+          buyer_id?: string
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          payment_method?: Database["public"]["Enums"]["payment_method"]
+          payment_reference?: string | null
+          status?: Database["public"]["Enums"]["purchase_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchases_bracelet_id_fkey"
+            columns: ["bracelet_id"]
+            isOneToOne: false
+            referencedRelation: "bracelets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referrals: {
+        Row: {
+          ancestor_id: string
+          created_at: string
+          depth: number
+          descendant_id: string
+          id: string
+        }
+        Insert: {
+          ancestor_id: string
+          created_at?: string
+          depth: number
+          descendant_id: string
+          id?: string
+        }
+        Update: {
+          ancestor_id?: string
+          created_at?: string
+          depth?: number
+          descendant_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referrals_ancestor_id_fkey"
+            columns: ["ancestor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referrals_descendant_id_fkey"
+            columns: ["descendant_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "vendedor" | "comprador" | "proveedor"
+      commission_status: "pendiente" | "pagada" | "cancelada"
+      kyc_status: "pendiente" | "aprobado" | "rechazado"
+      payment_method: "stripe" | "banca_local" | "saldo"
+      purchase_status: "pendiente" | "pagado" | "cancelado" | "reembolsado"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +452,12 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "vendedor", "comprador", "proveedor"],
+      commission_status: ["pendiente", "pagada", "cancelada"],
+      kyc_status: ["pendiente", "aprobado", "rechazado"],
+      payment_method: ["stripe", "banca_local", "saldo"],
+      purchase_status: ["pendiente", "pagado", "cancelado", "reembolsado"],
+    },
   },
 } as const
